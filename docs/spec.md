@@ -273,13 +273,13 @@ deckard --load < repos.dump
 Diagnostic output goes to standard error:
 
 ```text
-loaded 1479 total objects:
+loaded 732 total objects:
 
-CommitComment    95
-Issue           101
-IssueComment    427
-Repository       20
-User             89
+CommitComment   95
+Issue          101
+IssueComment   427
+Repository      20
+User            89
 ```
 
 Loading refuses to run when the application environment is production, as
@@ -1097,25 +1097,25 @@ receives only the completion report.
 Dump completion should show counts by type:
 
 ```text
-dumped 1479 total objects:
+dumped 732 total objects:
 
-CommitComment    95
-Issue           101
-IssueComment    427
-Repository       20
-User             89
+CommitComment   95
+Issue          101
+IssueComment   427
+Repository      20
+User            89
 ```
 
 Load completion should show equivalent counts:
 
 ```text
-loaded 1479 total objects:
+loaded 732 total objects:
 
-CommitComment    95
-Issue           101
-IssueComment    427
-Repository       20
-User             89
+CommitComment   95
+Issue          101
+IssueComment   427
+Repository      20
+User            89
 ```
 
 Application output that would otherwise reach stdout is redirected to stderr
