@@ -33,8 +33,8 @@ bundle exec rake db:reset     # drop, create, migrate, and seed the test databas
   pushes, and manual triggers using Ruby and an isolated PostgreSQL service.
   Keep runtime version numbers in configuration rather than documentation.
 - CI runs `bundle exec rake`: RSpec unit/integration tests, Standard lint, and
-  the style ratchet (`bin/ratchet`). Gems and lint caches live under
-  `/cache/deckard/`.
+  the style ratchet (`bin/ratchet`). Gems are kept in Crow's native build
+  cache.
 - [`.crow/e2e.yaml`](.crow/e2e.yaml) runs the end-to-end stream test on the
   same events: `harness/bin/stream_test --no-compose`, with both apps in one
   step and a PostgreSQL service for each side.
