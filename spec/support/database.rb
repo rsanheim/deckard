@@ -31,6 +31,10 @@ module DeckardTestDatabase
   end
   ActiveRecord::Base.configurations = Tasks.database_configuration
 
+  # A deprecated Rails call fails the suite, as it would in an application
+  # that raises on deprecations.
+  ActiveRecord.deprecator.behavior = :raise
+
   def self.primary_config
     ActiveRecord::Base.configurations.configs_for(env_name: ENV_NAME, name: "primary")
   end

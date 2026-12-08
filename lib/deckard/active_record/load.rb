@@ -27,7 +27,8 @@ module Deckard
       def insert(because = "")
         # An auto-populated primary key is left to the destination database.
         column = @model.columns_hash[@model.primary_key]
-        # Rails 8.2 deprecates auto_populated? in favor of auto_populated_on_insert?.
+        # Rails 8.2 deprecates auto_populated? in favor of auto_populated_on_insert?:
+        # https://github.com/rails/rails/commit/de7b8c8eed5573de435943a3b334147164135918
         auto_populated = column.respond_to?(:auto_populated_on_insert?) ? column.auto_populated_on_insert? : column.auto_populated?
         attributes = auto_populated ? @attributes.except(@model.primary_key) : @attributes
         result = @model.insert_all!([attributes], returning: [@model.primary_key])
