@@ -7,6 +7,8 @@ change the stream format and the Ruby API.
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-08
+
 ### Fixed
 
 - Loading no longer calls the column method Rails 8.2 deprecates
