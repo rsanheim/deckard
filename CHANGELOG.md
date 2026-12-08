@@ -7,6 +7,12 @@ change the stream format and the Ruby API.
 
 ## [Unreleased]
 
+### Fixed
+
+- Loading no longer calls the column method Rails 8.2 deprecates
+  (`auto_populated?`) when the replacement is available, so applications that
+  raise on deprecations can load on Rails 8.2.
+
 ## [0.6.0] - 2026-11-19
 
 ### Changed

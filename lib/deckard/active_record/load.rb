@@ -26,7 +26,9 @@ module Deckard
       # so a failure names the match key that matched nothing.
       def insert(because = "")
         # An auto-populated primary key is left to the destination database.
-        auto_populated = @model.columns_hash[@model.primary_key].auto_populated?
+        column = @model.columns_hash[@model.primary_key]
+        # Rails 8.2 deprecates auto_populated? in favor of auto_populated_on_insert?.
+        auto_populated = column.respond_to?(:auto_populated_on_insert?) ? column.auto_populated_on_insert? : column.auto_populated?
         attributes = auto_populated ? @attributes.except(@model.primary_key) : @attributes
         result = @model.insert_all!([attributes], returning: [@model.primary_key])
         destination_id = result.rows.first.first
