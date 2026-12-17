@@ -8,7 +8,7 @@ when:
   - event: manual
 
 cache:
-  - key: 'bundle-v1-ruby-4.0.10-{{ arch }}-{{ checksum "Gemfile.lock" }}'
+  - key: 'bundle-v1-{{ arch }}-{{ checksum "Gemfile.lock" }}'
     paths: [vendor/bundle]
 
 services:
