@@ -31,7 +31,8 @@ steps:
     commands:
       - bundle install
       - |
-        bundle exec ruby -rpg -e '
+        bundle exec ruby -e '
+          require "pg"
           30.times do |attempt|
             begin
               PG.connect(host: "postgres", user: "postgres", password: "deckard", dbname: "postgres", connect_timeout: 2).close
