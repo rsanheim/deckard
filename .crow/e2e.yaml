@@ -19,7 +19,7 @@ services:
 
 steps:
   - name: e2e
-    image: docker.io/library/ruby:4.0.10
+    image: docker.io/library/ruby:4.1.0
     environment:
       BUNDLE_JOBS: '4'
       BUNDLE_RETRY: '3'
