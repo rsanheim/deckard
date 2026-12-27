@@ -9,11 +9,11 @@ when:
 
 services:
   - name: db-source
-    image: docker.io/library/postgres:18.6
+    image: registry.shark-tet.ts.net/docker.io/library/postgres:18.6
     environment:
       POSTGRES_PASSWORD: deckard
   - name: db-dest
-    image: docker.io/library/postgres:18.6
+    image: registry.shark-tet.ts.net/docker.io/library/postgres:18.6
     environment:
       POSTGRES_PASSWORD: deckard
 
