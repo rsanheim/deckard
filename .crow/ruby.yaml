@@ -29,17 +29,4 @@ steps:
       DECKARD_TEST_DESTINATION_DATABASE_URL: postgres://postgres:deckard@postgres:5432/deckard_gem_test_destination
     commands:
       - bundle install
-      - |
-        bundle exec ruby -e '
-          require "pg"
-          30.times do |attempt|
-            begin
-              PG.connect(host: "postgres", user: "postgres", password: "deckard", dbname: "postgres", connect_timeout: 2).close
-              exit 0
-            rescue PG::ConnectionBad
-              raise if attempt == 29
-              sleep 1
-            end
-          end
-        '
       - bundle exec rake
