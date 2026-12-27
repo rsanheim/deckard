@@ -17,6 +17,10 @@ services:
     environment:
       POSTGRES_PASSWORD: deckard
 
+cache:
+  - key: 'bundle-v2-{{ arch }}-{{ checksum "Gemfile.lock" }}'
+    paths: [vendor/bundle]
+
 steps:
   - name: e2e
     image: registry.shark-tet.ts.net/docker.io/library/ruby:4.1.0
