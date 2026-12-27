@@ -8,12 +8,12 @@ when:
   - event: manual
 
 cache:
-  - key: 'bundle-v1-{{ arch }}-{{ checksum "Gemfile.lock" }}'
+  - key: 'bundle-v2-{{ arch }}-{{ checksum "Gemfile.lock" }}'
     paths: [vendor/bundle]
 
 services:
   - name: postgres
-    image: docker.io/library/postgres:18.6
+    image: registry.shark-tet.ts.net/library/postgres:18.6
     environment:
       POSTGRES_PASSWORD: deckard
 
