@@ -1,7 +1,6 @@
 # Build context is the deckard repo root (see docker-compose.yml) so the
 # harness app can use the gem via its path dependency.
-# Stand-in until the official ruby:4.1.0 image publishes on Docker Hub.
-FROM ghcr.io/flavorjones/ruby-test:4.1@sha256:50bd0f9f8ce7ae92527a20f32c15fe8c0d5c699dc5be97d0877bce1f5b641316
+FROM ruby:4.1.0-slim
 
 RUN apt-get update -qq && \
     apt-get install -y --no-install-recommends build-essential libpq-dev libyaml-dev git postgresql-client && \
