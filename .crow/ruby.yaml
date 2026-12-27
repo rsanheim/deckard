@@ -19,7 +19,7 @@ services:
 
 steps:
   - name: test
-    image: docker.io/library/ruby:4.1.0
+    image: registry.shark-tet.ts.net/docker.io/library/ruby:4.1.0
     environment:
       BUNDLE_JOBS: '4'
       BUNDLE_RETRY: '3'
